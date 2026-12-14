@@ -48,8 +48,7 @@ pathSetup()
 
 initialSetup()
 {
-    # AppImages need FUSE: check beforehand it's installation
-    if ! command -v fusermount &> /dev/null; then
+    if ! command -v fusermount &> /dev/null && ! command -v fusermount3 &> /dev/null; then
         errorExit "FUSE is needed for osu!'s AppImage to work, please install it with your package manager."
     fi
 
